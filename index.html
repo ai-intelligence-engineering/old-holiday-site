@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivera Family Holiday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, welcoming, a note from grandma's kitchen; nothing clever.
+   IDEA: a holiday greeting card you prop on the mantel.
+   PICTURE: grandma's house at dusk in snow, glowing windows, wreath, pines.
+   COLOUR and TYPE: cranberry red ground, pine green, candle gold; Gloock titles, Nunito body at 19px.
+   LAYOUT: phone first: message, title, house, countdown, then cards; two columns from 900px. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#9e1b2c,#4a0c16);
+  --bg2:light-dark(#fff8ef,#1b0f12);
+  --ink:light-dark(#2a1416,#fbeee2);
+  --soft:light-dark(#6b4a46,#d8bfb3);
+  --on:#fff6ea;
+  --pine:light-dark(#1f5a3c,#5fb489);
+  --gold:#f2b544;
+  --card:light-dark(#ffffff,#2a171b);
+  --line:light-dark(#efdccb,#4a2a30);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg2);color:var(--ink);font:500 19px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.hero{position:relative;background:radial-gradient(ellipse 80% 60% at 50% 0%,light-dark(#bd2b40,#6a1424),transparent 70%),var(--bg);color:var(--on);padding:22px max(5vw,18px) 56px;text-align:center}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:20px;background:radial-gradient(circle at 15px 22px,var(--bg2) 14px,transparent 15px) 0 0/30px 20px repeat-x}
+.lights{display:flex;justify-content:center;height:44px;overflow:hidden;background:var(--bg)}
+.lights i{position:relative;flex:none;width:42px;height:44px}
+.lights i::before{content:"";position:absolute;left:-1px;right:-1px;top:-12px;height:22px;border-bottom:2px solid #2a120e;border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i::after{content:"";position:absolute;left:50%;top:9px;width:11px;height:18px;margin-left:-5.5px;border-top:4px solid #2a120e;border-radius:40% 40% 50% 50%/30% 30% 70% 70%;background:var(--c);box-shadow:0 2px 12px 2px var(--c);animation:glow 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes glow{50%{opacity:.5;box-shadow:0 2px 4px 0 var(--c)}}
+.holly{flex:none;width:46px;height:34px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.snowbtn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;border:2px solid var(--gold);background:light-dark(rgba(255,248,239,.94),rgba(27,15,18,.92));color:var(--ink);font:800 16px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.snowbtn svg{width:22px;height:22px;flex:none}
+.snowbtn:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto}
+.hello{display:inline-block;font-weight:800;font-size:clamp(20px,5vw,26px);color:var(--bg);background:var(--gold);padding:10px 22px;border-radius:999px;margin:0 0 18px}
+h1{font-size:clamp(38px,9vw,64px);color:var(--on)}
+.when{font-size:clamp(20px,4.6vw,24px);font-weight:700;margin:14px 0 0}
+.when span{display:inline}
+.pic{margin:22px auto 0;max-width:560px;aspect-ratio:560/300}
+.pic svg{width:100%;height:100%;display:block}
+.count{margin:26px auto 0;max-width:620px}
+.count h2{font-family:Nunito,sans-serif;font-weight:800;font-size:20px;margin:0 0 12px;color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:rgba(0,0,0,.22);border:2px solid rgba(255,246,234,.25);border-radius:18px;padding:14px 4px 10px}
+.tile b{display:block;font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(36px,10vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.tile small{display:block;font-size:16px;font-weight:700;margin-top:6px}
+.msg{font-family:Gloock,Georgia,serif;font-size:clamp(28px,7vw,40px);margin:8px 0 0}
+.band{padding:clamp(28px,5vw,56px) max(5vw,18px)}
+.grid{display:grid;gap:22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px clamp(20px,4vw,32px)}
+.card h2{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(30px,6vw,38px);color:var(--bg);margin-bottom:14px}
+:root[data-theme=dark] .card h2{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card h2{color:var(--gold)}}
+.facts{margin:0;display:grid;gap:14px}
+.facts dt{font-size:16px;font-weight:800;color:var(--pine)}
+.facts dd{margin:0;font-size:21px;font-weight:700}
+.facts .note{font-weight:500;color:var(--soft);font-size:17px;margin:4px 0 0}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:14px;padding:14px 0;border-top:2px dashed var(--line);align-items:baseline}
+.sched li:first-child{border-top:0;padding-top:4px}
+.sched time{font-family:Gloock,Georgia,serif;font-size:24px;color:var(--pine);white-space:nowrap}
+.sched strong{display:block;font-size:21px}
+.sched span{color:var(--soft);font-size:17px}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.bring li{display:flex;gap:14px;align-items:center;font-size:21px;font-weight:700}
+.bring svg{flex:none;width:44px;height:44px}
+.bring small{display:block;font-weight:500;font-size:17px;color:var(--soft)}
+footer{background:var(--pine);color:#fff;text-align:center;padding:26px 18px 86px;font-size:18px;font-weight:700}
+:root[data-theme=dark] footer{background:#123524}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) footer{background:#123524}}
+@media (max-width:600px){
+  .when span{display:block}
+  .when .dot{display:none}
+}
+@media (max-width:480px){
+  .sched li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (max-width:380px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .holly{width:34px;height:25px}
+}
+@media (min-width:900px){
+  .hero{padding-top:40px}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+  .grid .wide{grid-column:1/-1}
+}
+@keyframes twinkle{50%{opacity:.25}}
+.star{animation:twinkle 3s ease-in-out infinite}
+.star:nth-of-type(2n){animation-delay:1.2s}
+.star:nth-of-type(3n){animation-delay:2.1s}
+@media (prefers-reduced-motion:reduce){.star,.lights i::after{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="holly" viewBox="0 0 46 34">
+    <path d="M22 20C14 22 6 18 2 10c5 1 7-2 9-5 2 4 5 5 9 4-2 4 0 8 2 11Z" fill="#1f5a3c"/>
+    <path d="M24 20c8 2 16-2 20-10-5 1-7-2-9-5-2 4-5 5-9 4 2 4 0 8-2 11Z" fill="#2f7a50"/>
+    <circle cx="19" cy="24" r="5" fill="#c81d34"/><circle cx="28" cy="24" r="5" fill="#e0303f"/><circle cx="23.5" cy="29" r="4.6" fill="#b0182c"/>
+    <circle cx="27" cy="22.5" r="1.4" fill="#fff" opacity=".7"/>
+  </symbol>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button type="button" class="snowbtn" id="snowBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></g></svg><span id="snowLbl">Stop the snow</span></button>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hello">Can't wait to see everyone!</p>
+    <h1>The Rivera Family Holiday Get-Together</h1>
+    <p class="when"><span>Saturday 19&nbsp;December 2026</span><span class="dot"> · </span><span>4&nbsp;PM to 9&nbsp;PM (Eastern&nbsp;Time)</span></p>
+
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 560 300">
+        <defs>
+          <g id="tree"><path d="M0-70 26-30H14L34 0H-34L-14-30H-26Z" fill="#1f5a3c"/><path d="M0-70 26-30H14L34 0H0Z" fill="#174a31"/><path d="M0-70-12-50H12Z" fill="#fff6ea" opacity=".9"/><rect x="-5" y="0" width="10" height="10" fill="#5a2f22"/></g>
+          <path id="st" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" fill="#f2b544"/>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2b544" stop-opacity=".55"/><stop offset="1" stop-color="#f2b544" stop-opacity="0"/></radialGradient>
+          <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f2a33a"/></linearGradient>
+        </defs>
+        <use href="#st" class="star" x="60" y="40"/><use href="#st" class="star" x="150" y="22"/>
+        <use href="#st" class="star" x="420" y="30"/><use href="#st" class="star" x="505" y="70"/>
+        <use href="#st" class="star" x="250" y="14"/><use href="#st" class="star" x="345" y="52" transform="scale(.8)"/>
+        <circle cx="470" cy="62" r="22" fill="#fff6ea" opacity=".9"/><circle cx="480" cy="56" r="20" fill="#9e1b2c" opacity=".55"/>
+        <ellipse cx="280" cy="200" rx="200" ry="110" fill="url(#glow)"/>
+        <path d="M0 250Q140 215 280 238T560 232V300H0Z" fill="#fff6ea"/>
+        <path d="M0 268Q180 248 330 264T560 258V300H0Z" fill="#f1dfd0"/>
+        <use href="#tree" x="80" y="244"/><use href="#tree" x="128" y="252" transform="translate(64 126) scale(.5)"/>
+        <use href="#tree" x="482" y="240"/><use href="#tree" x="440" y="250" transform="translate(220 125) scale(.5)"/>
+        <path d="M330 92v-30h22v46" fill="#7a2a22"/><rect x="326" y="56" width="30" height="9" rx="3" fill="#fff6ea"/>
+        <path d="M341 50q-10-12 2-22t2-24" fill="none" stroke="#fff6ea" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        <rect x="190" y="140" width="180" height="104" fill="#c8553d"/>
+        <rect x="280" y="140" width="90" height="104" fill="#b04a35"/>
+        <path d="M170 146 280 70 390 146Z" fill="#5a2f22"/>
+        <path d="M170 146 280 70 290 77 186 150Q176 152 170 146Z" fill="#fff6ea"/>
+        <path d="M280 70 390 146 380 152 280 82Z" fill="#f1dfd0"/>
+        <circle cx="280" cy="112" r="11" fill="url(#win)"/>
+        <rect x="206" y="160" width="44" height="40" rx="4" fill="url(#win)"/><path d="M228 160v40M206 180h44" stroke="#c8553d" stroke-width="4"/>
+        <rect x="310" y="160" width="44" height="40" rx="4" fill="url(#win)"/><path d="M332 160v40M310 180h44" stroke="#b04a35" stroke-width="4"/>
+        <rect x="262" y="186" width="36" height="58" rx="4" fill="#1f5a3c"/>
+        <circle cx="280" cy="204" r="11" fill="none" stroke="#2f7a50" stroke-width="6"/><circle cx="280" cy="194" r="3" fill="#e0303f"/>
+        <circle cx="292" cy="218" r="2.5" fill="#f2b544"/>
+        <path d="M188 244h184v6H188Z" fill="#fff6ea"/>
+        <path d="M190 140Q200 150 210 140T230 140T250 140T270 140T290 140T310 140T330 140T350 140T370 140" fill="none" stroke="#3a2a22" stroke-width="1.5"/>
+        <g fill="#f2b544"><circle cx="200" cy="146" r="3"/><circle cx="240" cy="146" r="3" fill="#e0303f"/><circle cx="280" cy="146" r="3"/><circle cx="320" cy="146" r="3" fill="#5fb489"/><circle cx="360" cy="146" r="3"/></g>
+      </svg>
+    </div>
+
+    <section class="count">
+      <h2 id="countLabel">Counting down to 4 PM Eastern on the 19th</h2>
+      <div class="tiles" id="tiles">
+        <div class="tile"><b id="d">--</b><small>days</small></div>
+        <div class="tile"><b id="h">--</b><small>hours</small></div>
+        <div class="tile"><b id="m">--</b><small>minutes</small></div>
+        <div class="tile"><b id="s">--</b><small>seconds</small></div>
+      </div>
+      <p class="msg" id="msg" hidden></p>
+    </section>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+    <section class="card">
+      <h2>When &amp; where <svg class="holly" aria-hidden="true"><use href="#holly"/></svg></h2>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Saturday 19 December 2026</dd></div>
+        <div><dt>Time</dt><dd>4 PM to 9 PM</dd><dd class="note">Eastern Time</dd></div>
+        <div><dt>Place</dt><dd>Grandma's house</dd><dd class="note">Address by text</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>The evening <svg class="holly" aria-hidden="true"><use href="#holly"/></svg></h2>
+      <ol class="sched">
+        <li><time>4 PM</time><div><strong>Hot cocoa and hellos</strong><span>Come in from the cold and catch up.</span></div></li>
+        <li><time>5:30 PM</time><div><strong>Potluck dinner</strong><span>Everyone's dishes on one big table.</span></div></li>
+        <li><time>7 PM</time><div><strong>Gift swap</strong><span>$20 limit, please.</span></div></li>
+        <li><time>8 PM</time><div><strong>Carols</strong><span>Sing loud or just hum along.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="card wide">
+      <h2>What to bring <svg class="holly" aria-hidden="true"><use href="#holly"/></svg></h2>
+      <ul class="bring">
+        <li>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#1f5a3c"/><path d="M10 24h24a12 9 0 0 1-24 0Z" fill="#fff6ea"/><path d="M16 20q0-5 6-5t6 5" fill="none" stroke="#f2b544" stroke-width="3"/></svg>
+          <div>One dish to share<small>For the 5:30 potluck</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#9e1b2c"/><rect x="11" y="18" width="22" height="16" rx="2" fill="#fff6ea"/><rect x="20" y="18" width="4" height="16" fill="#f2b544"/><path d="M22 18q-8-8-8-2t8 2q8-8 8-2t-8 2" fill="none" stroke="#f2b544" stroke-width="2.5"/></svg>
+          <div>One wrapped gift<small>For the swap, $20 limit</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#f2b544"/><path d="M15 12h14l7 8-4 3-3-3v14H15V20l-3 3-4-3Z" fill="#9e1b2c"/><path d="M15 28h14M15 24h14" stroke="#fff6ea" stroke-width="2"/></svg>
+          <div>A warm sweater<small>It gets chilly by carol time</small></div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>See you at Grandma's. Love, the Rivera family</footer>
+
+<script>
+{
+  // 4 PM Eastern (EST, UTC-5) on 19 Dec 2026 = 21:00 UTC; ends 9 PM Eastern = 02:00 UTC on 20 Dec.
+  const start = Date.UTC(2026, 11, 19, 21, 0, 0);
+  const end = Date.UTC(2026, 11, 20, 2, 0, 0);
+  const el = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  let timer;
+  const tick = () => {
+    const now = Date.now();
+    if (now >= start) {
+      el('tiles').hidden = true;
+      el('countLabel').hidden = true;
+      el('msg').hidden = false;
+      el('msg').textContent = now < end ? "It's party time. Come on in!" : "Thank you for a wonderful evening!";
+      if (now >= end) clearInterval(timer);
+      return;
+    }
+    const left = Math.floor((start - now) / 1000);
+    el('d').textContent = Math.floor(left / 86400);
+    el('h').textContent = pad(Math.floor(left % 86400 / 3600));
+    el('m').textContent = pad(Math.floor(left % 3600 / 60));
+    el('s').textContent = pad(left % 60);
+  };
+  tick();
+  timer = setInterval(tick, 1000);
+
+  // String of lights across the top
+  const cols = ['#f2b544', '#5fd38d', '#ff5a5f', '#7cc4ff', '#fff6ea'];
+  el('lights').innerHTML = Array.from({length: 64}, (_, i) =>
+    `<i style="--c:${cols[i % 5]};--d:${(i * 0.53 % 2.6).toFixed(2)}s"></i>`).join('');
+
+  // Gentle falling snow, with an on/off button that is remembered
+  const cv = el('snow'), cx = cv.getContext('2d'), btn = el('snowBtn'), KEY = 'rivera-snow';
+  const sp = document.createElement('canvas');
+  sp.width = sp.height = 32;
+  const g = sp.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.5, 'rgba(255,255,255,.95)');
+  gr.addColorStop(0.72, 'rgba(150,110,110,.22)');
+  gr.addColorStop(1, 'rgba(150,110,110,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 32, 32);
+  let W = 0, H = 0, flakes = [], raf = 0, last = 0;
+  const mk = anywhere => ({x: Math.random() * W, y: anywhere ? Math.random() * H : -10,
+    r: 1.5 + Math.random() * 3, v: 0.25 + Math.random() * 0.55, a: Math.random() * 6.28, s: 0.004 + Math.random() * 0.01});
+  const size = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(110, W * H / 9000));
+    while (flakes.length < n) flakes.push(mk(true));
+    flakes.length = n;
+  };
+  const step = t => {
+    const dt = Math.min(3, (t - (last || t)) / 16.7);
+    last = t;
+    cx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.v * dt * (f.r / 3 + 0.5);
+      f.a += f.s * dt;
+      f.x += Math.sin(f.a) * 0.35 * dt;
+      if (f.y > H + 10) Object.assign(f, mk(false));
+      if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+      const d = f.r * 2.4;
+      cx.drawImage(sp, f.x - d / 2, f.y - d / 2, d, d);
+    }
+    raf = requestAnimationFrame(step);
+  };
+  const setSnow = (on, save) => {
+    cv.hidden = !on;
+    el('snowLbl').textContent = on ? 'Stop the snow' : 'Let it snow';
+    if (on && !raf) { last = 0; raf = requestAnimationFrame(step); }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; cx.clearRect(0, 0, W, H); }
+    if (save) try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  size();
+  addEventListener('resize', size);
+  btn.addEventListener('click', () => setSnow(cv.hidden, true));
+  setSnow(saved ? saved === 'on' : !calm, false);
+}
+</script>
+</body>
+</html>
